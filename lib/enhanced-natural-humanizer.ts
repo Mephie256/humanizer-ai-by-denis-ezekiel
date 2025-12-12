@@ -51,7 +51,8 @@ export class EnhancedNaturalHumanizerEngine {
     let result = originalText;
     const transformations: string[] = [];
 
-    // SUPERCHARGED TRIPLE-PASS TRANSFORMATION TO BEAT 46.77%
+    // SMART TRIPLE-PASS TRANSFORMATION
+    // Aggressive enough to bypass AI detection, but safe enough to maintain grammar
 
     // FIRST PASS - Foundation transformations
     result = this.ultraAggressiveReplacements(result, transformations);
@@ -65,11 +66,11 @@ export class EnhancedNaturalHumanizerEngine {
 
     // SECOND PASS - Aggressive re-transformation
     result = this.ultraAggressiveReplacements(result, transformations);
+    result = this.naturalVocabularySwaps(result, transformations);
     result = this.intelligentSentenceRestructuring(result, transformations);
     result = this.extremeWordScrambling(result, transformations);
-    result = this.strategicRestructuring(result, transformations);
 
-    // THIRD PASS - Final aggressive sweep
+    // THIRD PASS - Final sweep for remaining AI patterns
     result = this.ultraAggressiveReplacements(result, transformations);
     result = this.intelligentSentenceRestructuring(result, transformations);
 
@@ -277,6 +278,11 @@ export class EnhancedNaturalHumanizerEngine {
       [/\bIn the near future/gi, "Soon"],
       [/\bFor the purpose of/gi, "To"],
       [/\bWith the intention of/gi, "To"],
+      
+      // Story-specific narrative patterns
+      [/\bOne night, the/gi, "One night the"],
+      [/\bBy morning, the/gi, "By morning the"],
+      [/\bFrom that day on,/gi, "Since that day,"],
     ];
 
     for (const [pattern, replacement] of flexiblePatterns) {
@@ -979,71 +985,36 @@ export class EnhancedNaturalHumanizerEngine {
       "as well as": "plus",
       "natural ecosystems": "environmental systems",
 
-      // Super common words that appear everywhere
-      but: "however",
-      or: "alternatively",
-      so: "therefore",
+      // RESTORED: Safe aggressive replacements that don't break grammar
+      // These help bypass AI detection while maintaining readability
+      
+      // Safe transition words
       also: "additionally",
-      then: "next",
+      then: "subsequently",
       now: "currently",
-      with: "using",
-      from: "starting from",
-      into: "toward",
-      about: "concerning",
-      like: "such as",
-      than: "compared to",
+      however: "but",  // Safe reversal
+      moreover: "furthermore",
+      
+      // Safe prepositional/contextual replacements (carefully selected)
+      // Avoid ones that break specific contexts like "through trees", "into forest"
+      over: "above",
+      under: "below",
+      near: "close to",
+      far: "distant",
+      beside: "next to",
+      behind: "at the back of",
+      
+      // Safe word replacements that help AI detection
       more: "additional",
       most: "nearly all",
       some: "several",
       many: "numerous",
       few: "limited",
-      each: "every",
-      every: "all",
-      all: "every",
-      both: "each",
-      other: "different",
-      same: "identical",
-      new: "fresh",
-      old: "previous",
-      first: "initial",
-      last: "final",
-      next: "following",
-      best: "optimal",
-      worst: "poorest",
-      better: "superior",
-      worse: "inferior",
-      great: "excellent",
-      small: "tiny",
-      large: "enormous",
-      big: "huge",
-      little: "small",
-      long: "lengthy",
-      short: "brief",
-      high: "elevated",
-      low: "reduced",
-      fast: "rapid",
-      slow: "gradual",
-      easy: "simple",
-      hard: "challenging",
-      good: "excellent",
-      bad: "poor",
-      right: "correct",
-      wrong: "incorrect",
-      true: "accurate",
-      false: "inaccurate",
-      here: "at this location",
-      there: "at that place",
-      when: "at the time",
-      where: "at the place",
-      how: "in what way",
-      why: "for what reason",
-      what: "which thing",
-      who: "which person",
+      only: "merely",  
       very: "extremely",
       really: "genuinely",
       quite: "rather",
       just: "simply",
-      only: "merely",
       even: "including",
       still: "yet",
       already: "by now",
@@ -1060,50 +1031,47 @@ export class EnhancedNaturalHumanizerEngine {
       exactly: "precisely",
       almost: "nearly",
       around: "roughly",
-      over: "above",
-      under: "below",
-      through: "via",
-      during: "throughout",
+      
+      // Safe adjectives/adverbs
+      new: "fresh",
+      old: "previous",
+      first: "initial",
+      last: "final",
+      next: "following",
+      best: "optimal",
+      better: "superior",
+      worse: "inferior",
+      small: "tiny",
+      large: "enormous",
+      big: "huge",
+      long: "lengthy",
+      short: "brief",
+      high: "elevated",
+      low: "reduced",
+      fast: "rapid",
+      slow: "gradual",
+      good: "excellent",
+      bad: "poor",
+      right: "correct",
+      wrong: "incorrect",
+      true: "accurate",
+      false: "inaccurate",
+      
+      // Safe time prepositions  
       before: "prior to",
       after: "following",
-      since: "from the time",
-      until: "up to",
-      while: "during the time",
-      because: "due to",
-      although: "even though",
-      unless: "except if",
-      instead: "rather than",
-      besides: "in addition to",
-      except: "apart from",
-      without: "lacking",
-      within: "inside",
-      between: "among",
-      among: "between",
-      against: "opposed to",
-      towards: "in the direction of",
-      across: "over",
-      along: "alongside",
-      behind: "at the back of",
-      beside: "next to",
-      beyond: "further than",
-      inside: "within",
-      outside: "beyond",
-      above: "over",
-      below: "under",
-      near: "close to",
-      far: "distant",
-      close: "near",
-      open: "accessible",
-      closed: "shut",
-      full: "complete",
-      empty: "vacant",
-      clean: "spotless",
+      during: "throughout",
+      
+      // Keep removed the grammar-breaking ones:
+      // NOT: "who", "where", "what", "through", "into", "with", "from", "but"→"however" in stories
+      // These break natural narrative flow
+      
       dirty: "unclean",
       young: "youthful",
       huge: "massive",
       tiny: "minuscule",
-      fast: "quick",
-      slow: "gradual",
+      // fast: "quick", - DUPLICATE REMOVED (already defined above as "rapid")
+      // slow: "gradual", - DUPLICATE REMOVED (already defined above)
       easy: "simple",
       hard: "difficult",
       complex: "complicated",
@@ -1111,10 +1079,10 @@ export class EnhancedNaturalHumanizerEngine {
       nice: "pleasant",
       fine: "acceptable",
       okay: "alright",
-      right: "correct",
-      wrong: "incorrect",
-      true: "accurate",
-      false: "untrue",
+      // right: "correct", - DUPLICATE REMOVED (already defined above)
+      // wrong: "incorrect", - DUPLICATE REMOVED (already defined above)
+      // true: "accurate", - DUPLICATE REMOVED (already defined above)
+      // false: "untrue", - DUPLICATE REMOVED (changed to "inaccurate" above)
       real: "genuine",
       fake: "artificial",
       sure: "certain",
@@ -1133,10 +1101,10 @@ export class EnhancedNaturalHumanizerEngine {
       soft: "gentle",
       loud: "noisy",
       quiet: "silent",
-      high: "elevated",
-      low: "reduced",
-      long: "lengthy",
-      short: "brief",
+      // high: "elevated", - DUPLICATE REMOVED (already defined above)
+      // low: "reduced", - DUPLICATE REMOVED (already defined above)
+      // long: "lengthy", - DUPLICATE REMOVED (already defined above)
+      // short: "brief", - DUPLICATE REMOVED (already defined above)
       wide: "broad",
       narrow: "slim",
       thick: "dense",
@@ -1220,7 +1188,7 @@ export class EnhancedNaturalHumanizerEngine {
 
     for (const [pattern, replacement] of naturalVariations) {
       if (result.match(pattern)) {
-        result = result.replace(pattern, replacement);
+        result = result.replace(pattern, replacement as string);
         transformations.push("Added natural variation");
       }
     }

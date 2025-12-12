@@ -130,7 +130,13 @@ const Navbar = () => {
 
             {/* Authentication Section */}
             <div className="w-full flex gap-3 sm:w-max lg:min-w-max lg:items-center">
-              {session?.user ? (
+              {isSessionLoading ? (
+                // Loading state - prevents hydration mismatch
+                <div className="flex gap-3">
+                  <div className="h-10 w-20 bg-gray-200 animate-pulse rounded-full" />
+                  <div className="h-10 w-28 bg-gray-200 animate-pulse rounded-full" />
+                </div>
+              ) : session?.user ? (
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-2">
                     {session.user.image && (
